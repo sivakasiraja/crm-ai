@@ -56,6 +56,163 @@ Instead of manually filling CRM forms, users simply describe their meeting in na
 
 ---
 
+## 🤖 LangGraph Multi-Agent Workflow
+
+The application is orchestrated using **LangGraph**, where each user request is routed through specialized AI tools based on the detected intent.
+
+### 1. Intent Classifier
+
+**Purpose**
+- Analyzes the user's natural language request.
+- Identifies the appropriate workflow to execute.
+
+**Supported Intents**
+- Log Interaction
+- Edit Interaction
+- HCP Search
+- Material Recommendation
+- Follow-up Recommendation
+
+**Example**
+
+```text
+User:
+Met Dr. Ananya Rao today and shared Product X brochure.
+
+↓
+
+Intent:
+log
+```
+
+---
+
+### 2. Interaction Logger Tool
+
+**Purpose**
+- Extracts structured information from natural language.
+- Matches the HCP from the CRM database.
+- Creates a new interaction record in PostgreSQL.
+
+**Extracted Information**
+
+- HCP Name
+- Hospital
+- Date
+- Time
+- Interaction Type
+- Attendees
+- Topics Discussed
+- Materials Shared
+- Samples Distributed
+- Sentiment
+- Outcome
+- Follow-up
+
+---
+
+### 3. Material Recommendation Tool
+
+**Purpose**
+- Detects brochures, product samples, safety documents, and marketing materials mentioned in the conversation.
+- Automatically updates the interaction with recommended materials.
+
+**Example**
+
+```text
+User:
+Please send Product X brochure and 2 samples.
+
+↓
+
+Materials Shared:
+• Product X Brochure
+
+Samples Distributed:
+• Product X (2)
+```
+
+---
+
+### 4. Follow-up Recommendation Tool
+
+**Purpose**
+- Uses the Groq LLM to generate intelligent next-step recommendations based on the interaction.
+
+**Example Output**
+
+- Schedule follow-up meeting
+- Send product information
+- Provide additional samples
+- Invite the HCP to a speaker program
+
+Generated follow-up suggestions are stored in PostgreSQL for future tracking.
+
+---
+
+### 5. Interaction Editor Tool
+
+**Purpose**
+- Updates an existing interaction without creating a new record.
+- Supports modifying any interaction field.
+
+**Example**
+
+```text
+User:
+Change the sentiment to Neutral.
+
+↓
+
+Database Updated
+
+Sentiment = Neutral
+```
+
+---
+
+## 🔄 Workflow Execution
+
+```text
+User Message
+      │
+      ▼
+Intent Classifier
+      │
+      ├──────────────┐
+      │              │
+      ▼              ▼
+Interaction Logger   Interaction Editor
+      │
+      ▼
+Material Recommendation
+      │
+      ▼
+Follow-up Recommendation
+      │
+      ▼
+PostgreSQL Database
+      │
+      ▼
+Structured Response to Frontend
+```
+
+---
+
+## 🧠 AI Capabilities
+
+- Natural Language Understanding
+- Intent Classification
+- Information Extraction
+- Automatic HCP Recognition
+- Structured CRM Data Generation
+- Material Recommendation
+- Follow-up Recommendation
+- PostgreSQL Persistence
+- LangGraph Multi-Agent Workflow
+
+---
+
 # 🤖 AI Workflow
 
 The application follows a multi-agent workflow orchestrated using **LangGraph**.
@@ -330,6 +487,20 @@ PostgreSQL
       ▼
 Auto-filled CRM Form
 ```
+
+---
+
+## 📌 Key Learning Outcomes
+
+This project demonstrates:
+
+- Building AI-powered workflows using LangGraph
+- Integrating Groq Llama 3.3 with FastAPI
+- Designing multi-agent architectures
+- Converting unstructured conversations into structured CRM records
+- Implementing PostgreSQL persistence with SQLAlchemy
+- Creating a modern React + TypeScript frontend
+- Building containerized full-stack applications using Docker Compose
 
 ---
 
