@@ -1,0 +1,39 @@
+.rowUser,
+.rowAi {
+  display: flex;
+  margin: 10px 0;
+}
+
+.rowUser {
+  justify-content: flex-end;
+}
+
+.rowAi {
+  justify-content: flex-start;
+}
+
+.bubbleUser {
+  background: #e5e7eb;
+  color: #0f172a;
+  padding: 12px 14px;
+  border-radius: 14px;
+  max-width: 78%;
+  border-left: 6px solid #94a3b8;
+}
+
+.bubbleAi {
+  background: #dbeafe; /* light blue */
+  color: #0f172a;
+  padding: 12px 14px;
+  border-radius: 14px;
+  max-width: 78%;
+}
+
+.bubbleAiSuccess {
+  background: #dcfce7; /* light green */
+  color: #0f172a;
+  padding: 12px 14px;
+  border-radius: 14px;
+  max-width: 78%;
+}
+

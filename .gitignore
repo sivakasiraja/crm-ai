@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual Environment
+.venv/
+venv/
+
+# Environment Variables
+.env
+backend/.env
+frontend/.env
+
+# Node
+node_modules/
+npm-debug.log*
+
+# React/Vite
+dist/
+.vite/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite3
+
+# Alembic cache
+alembic/__pycache__/
+
+# Docker
+docker-compose.override.yml
